@@ -62,6 +62,7 @@ body.modal-open { overflow: hidden; }
 [data-motion="on"].smooth-jump { scroll-behavior: smooth; }
 [hidden] { display: none !important; }
 img { display: block; max-width: 100%; }
+.artwork-source { display: contents; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { font: inherit; color: inherit; }
 button:enabled { cursor: pointer; }

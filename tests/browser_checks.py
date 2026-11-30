@@ -287,6 +287,24 @@ with sync_playwright() as playwright:
     passed('scroll moves gallery images on touch screens, with a still reduced-motion layout')
     touch.close()
 
+    phone = browser.new_context(**playwright.devices['iPhone 13'])
+    mobile_page = phone.new_page()
+    mobile_page.goto(BASE, wait_until='load')
+    hero = mobile_page.locator('.hero-visual img')
+    assert hero.evaluate("(image) => new URL(image.currentSrc).pathname.endsWith('/hero-960.webp')")
+    for project, cover in zip(PROJECTS, mobile_page.locator('.gallery-card img').all()):
+        cover.scroll_into_view_if_needed()
+        assert cover.evaluate('''async (image, name) => {
+            await image.decode();
+            return image.naturalWidth === 720 &&
+                new URL(image.currentSrc).pathname.endsWith('/' + name + '-mobile.webp');
+        }''', project)
+    case_cover = mobile_page.locator('#panel-myco .product-cover')
+    case_cover.scroll_into_view_if_needed()
+    assert case_cover.evaluate('(image) => image.currentSrc') == mobile_page.locator('.gallery-card img').first.evaluate('(image) => image.currentSrc')
+    passed('high-density phones load smaller WebP images for the hero, gallery, and case studies')
+    phone.close()
+
     static = browser.new_context(java_script_enabled=False, viewport={'width': 390, 'height': 844})
     page = static.new_page()
     page.goto(f'{BASE}/#apps')

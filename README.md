@@ -17,7 +17,7 @@ The main page is `index.html`. The gallery uses native page scrolling to move pr
 - `index.html`: semantic sections, project gallery, case studies, selected repositories and metadata. Existing public section anchors are retained.
 - `assets/styles.css`: theme tokens, shared components, responsive layouts and reduced-motion behavior.
 - `assets/app.js`: navigation, theme persistence, the scroll-driven gallery, motion controls and artwork dialogs.
-- `assets/gallery/`: responsive WebP hero artwork and five editorial project covers.
+- `assets/gallery/`: responsive WebP hero artwork and five editorial project covers, with smaller sources for phones.
 - `assets/screenshots/`: official app artwork shown in the case studies.
 - `assets/repositories.json`: former repository-browser snapshot. The curated open-source entries are rendered directly in `index.html`.
 - `assets/products.json`: original artwork URLs and store links retained for provenance and local caching.
