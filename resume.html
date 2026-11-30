@@ -1,3 +1,211 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ajit Kumar Maurya — Professional Profile</title><meta name="robots" content="noindex"><style>
-*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#1a243b;max-width:800px;margin:40px auto;line-height:1.65;font-size:13px;padding:0 30px}h1{font-size:32px;letter-spacing:-1px;margin:0}h2{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:#4054b1;border-bottom:1px solid #d9deea;padding-bottom:7px;margin:25px 0 12px}h3{font-size:13px;margin:12px 0 4px}p{margin:6px 0 10px}.role{font-size:16px;color:#4054b1}.contacts{font-size:11px}a{color:#354dc2}ul{padding-left:19px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 25px}.muted{font-size:10px;color:#59647b}.actions{display:flex;gap:20px;margin:20px 0}button{border:0;background:#354dc2;color:white;border-radius:5px;padding:10px 15px;cursor:pointer}@media print{body{margin:0;padding:0;font-size:10px}.actions{display:none}h1{font-size:27px}h2{margin-top:17px}p{margin-bottom:7px}a{color:#1a243b;text-decoration:none}@page{size:A4;margin:16mm 18mm}}
-</style></head><body><h1>Ajit Kumar Maurya</h1><p class="role">Senior Mobile Application Developer & Technical Lead</p><p class="contacts">Ahmedabad, India · <a href="mailto:ajitmauray@gmail.com">ajitmauray@gmail.com</a><br><a href="https://ajitkumarmaurya.github.io/">ajitkumarmaurya.github.io</a> · <a href="https://github.com/AjitkumarMaurya">github.com/AjitkumarMaurya</a></p><div class="actions"><button onclick="window.print()">Print / save PDF</button><a href="index.html">Back to portfolio</a></div><h2>Professional summary</h2><p>Mobile application developer with 7+ years of experience across native Android, Flutter and enterprise mobile products. Hands-on technical leadership spanning product architecture, team coordination, API integrations and performance optimization. Work includes HRMS and workforce management, face recognition attendance, community platforms and white-label applications, with additional hands-on experience in iOS app development, C#, PHP and APIs, Python projects and FastAPI.</p><h2>Technical expertise</h2><div class="grid"><div><strong>Android:</strong> Kotlin, Java, Android SDK</div><div><strong>Flutter:</strong> Dart, Flutter, BLoC, GoRouter</div><div><strong>Architecture:</strong> Clean Architecture, MVVM, SOLID</div><div><strong>Backend & APIs:</strong> PHP, Python, FastAPI, REST, Retrofit, Dio, JWT</div><div><strong>Data:</strong> SQLite, Hive, MySQL</div><div><strong>Other platforms & languages:</strong> iOS app development, C#</div><div><strong>AI interests:</strong> OpenAI, Gemini, Claude, MCP</div><div style="grid-column:1/-1"><strong>Tools:</strong> Git, GitHub, Android Studio, VS Code, Xcode</div></div><h2>Selected product contributions</h2><p><strong>Role: Lead & Core Developer.</strong> Contributions are part of team and organization product development; product ownership belongs to the respective publishers.</p><h3>MyCo HRMS & Lens MyCo</h3><p>Mobile product development across workforce management and face attendance workflows. MyCo connects attendance, shifts, leave and employee communication; Lens supports face recognition attendance on Android phones and tablets with myCo synchronization.</p><h3>Smart Society, Fincasys & My Association</h3><p>Mobile contributions across residential community and association platforms: member directories, visitors, maintenance, communication, security, events and notices. Work also includes white-label releases for different organizations and communities.</p><h2>Leadership & engineering approach</h2><ul><li>Translate business requirements into practical mobile implementation and architecture decisions.</li><li>Coordinate development work and contribute to enterprise application delivery.</li><li>Build reusable foundations and connect mobile interfaces with backend services.</li><li>Extend Android experience into Flutter and explore AI integrations in mobile applications.</li></ul><h2>Open source</h2><p><a href="https://github.com/AjitkumarMaurya/imdbkt"><strong>imdb-kt:</strong></a> Kotlin metadata library with search, caching and coroutine APIs.<br><a href="https://github.com/AjitkumarMaurya/galleryImagePicker"><strong>Gallery Image Picker:</strong></a> Java Android library and sample application.<br><a href="https://github.com/AjitkumarMaurya/news_app_newsapi_io"><strong>News App:</strong></a> Flutter application exploring local storage and online/offline synchronization.</p><p class="muted">Professional profile based on supplied experience and public portfolio work. A dated employment history and education details are not included.</p></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Ajit Kumar Maurya | Résumé</title>
+  <style>
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      src: url("assets/fonts/bricolage-grotesque.woff2") format("woff2");
+      font-weight: 400 800;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light;
+      --ink: #20241e;
+      --muted: #464d40;
+      --accent: #405624;
+      --rule: #ccd4c3;
+      --paper: #fff;
+      --canvas: #f1f3ee;
+      --inset: clamp(1.15rem, 5vw, 3.4rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: clamp(.8rem, 3vw, 2rem);
+      background: var(--canvas);
+      color: var(--ink);
+      font: 400 1rem/1.55 Arial, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    h1, h2, p, ul { margin: 0; }
+    a { color: var(--accent); text-underline-offset: .15em; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+    .actions, .resume {
+      width: min(100%, 52rem);
+      margin-inline: auto;
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .55rem 1rem;
+      margin-bottom: .75rem;
+    }
+    .actions a, .actions button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding: .5rem .75rem;
+      font: 700 .875rem/1.25 Arial, sans-serif;
+    }
+    .actions .download {
+      background: var(--accent);
+      color: var(--paper);
+      text-decoration: none;
+    }
+    .actions button {
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .resume {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: var(--inset);
+    }
+    .identity {
+      border-top: .2rem solid var(--accent);
+      padding-top: .9rem;
+    }
+    h1 {
+      font: 740 clamp(2.2rem, 6.3vw, 3.75rem)/1 "Bricolage Grotesque", Arial, sans-serif;
+      letter-spacing: -.045em;
+    }
+    .role {
+      margin-top: .4em;
+      color: var(--accent);
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .contact {
+      margin-top: .65em;
+      color: var(--muted);
+      font-style: normal;
+      font-size: .875em;
+    }
+    .contact-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: .1em 1.05em;
+    }
+
+    section { margin-top: 1.05em; }
+    h2 {
+      break-after: avoid;
+      margin-bottom: .45em;
+      padding-bottom: .2em;
+      border-bottom: 1px solid var(--rule);
+      color: var(--accent);
+      font: 700 .875em/1.25 Arial, sans-serif;
+      letter-spacing: .085em;
+      text-transform: uppercase;
+    }
+    ul { padding-inline-start: 1.2em; }
+    li { padding-inline-start: .12em; }
+    li + li, .details p + p { margin-top: .28em; }
+    li::marker { color: var(--accent); }
+    .project-role {
+      margin-bottom: .4em;
+      color: var(--muted);
+      font-size: .92em;
+    }
+    .details p { break-inside: avoid; }
+
+    @page { size: A4; margin: 14mm 17mm; }
+    @media print {
+      body {
+        padding: 0;
+        background: var(--paper);
+        font-size: 10.5pt;
+        line-height: 1.4;
+        print-color-adjust: exact;
+      }
+      .actions { display: none; }
+      .resume { width: 100%; border: 0; padding: 0; }
+      h1 { font-size: 33pt; }
+      .role { font-size: 13pt; }
+      .contact { font-size: 10pt; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="actions" aria-label="Résumé actions">
+    <a class="download" href="assets/ajit-kumar-maurya-profile.pdf" download>Download PDF</a>
+    <button type="button" onclick="window.print()">Print</button>
+    <a href="index.html">Back to portfolio</a>
+  </nav>
+
+  <main class="resume">
+    <header class="identity">
+      <h1>Ajit Kumar Maurya</h1>
+      <p class="role">Senior Software Developer &amp; Technical Lead</p>
+      <address class="contact">
+        <div class="contact-row">
+          <span>Ahmedabad, India</span>
+          <a href="mailto:ajitmauray@gmail.com">ajitmauray@gmail.com</a>
+        </div>
+        <div class="contact-row">
+          <a href="https://ajitkumarmaurya.github.io/">ajitkumarmaurya.github.io</a>
+          <a href="https://github.com/AjitkumarMaurya">github.com/AjitkumarMaurya</a>
+        </div>
+      </address>
+    </header>
+
+    <section aria-labelledby="summary">
+      <h2 id="summary">Professional Summary</h2>
+      <p>Mobile engineer with 7+ years in native Android, Flutter, and enterprise applications. Lead technical teams from requirements and architecture through API integration and delivery. Build products for workforce management, face attendance, and residential and member communities.</p>
+    </section>
+
+    <section aria-labelledby="experience">
+      <h2 id="experience">Experience</h2>
+      <ul>
+        <li>Lead a technical team across concurrent projects. Translate client requirements into implementation plans, allocate work, track progress, and coordinate delivery.</li>
+        <li>Make mobile architecture decisions, integrate backend APIs, and build reusable foundations for white-label apps across organizations and communities.</li>
+        <li>Implement generative AI and retrieval-augmented generation (RAG) for helpdesk use cases and explore multi-agent workflows for business process automation.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="projects">
+      <h2 id="projects">Selected Projects</h2>
+      <p class="project-role">Lead &amp; Core Developer on Android product teams</p>
+      <div class="details">
+        <p><strong><a href="https://ajitkumarmaurya.github.io/#panel-myco">MyCo HRMS</a></strong> - Lead core Android implementation and backend API integration for attendance, leave, and workforce reporting.</p>
+        <p><strong><a href="https://ajitkumarmaurya.github.io/#panel-lens">Lens MyCo</a></strong> - Contributed to face recognition capture on Android phones and tablets and attendance synchronization with MyCo.</p>
+        <p><strong><a href="https://ajitkumarmaurya.github.io/#panel-society">Smart Society</a></strong> - Built resident workflows and API integrations for visitor tracking, member directories, events, and society maintenance.</p>
+        <p><strong><a href="https://ajitkumarmaurya.github.io/#panel-fincasys">Fincasys</a></strong> - Contributed Android resident modules, maintenance collections, and API integrations for security workflows.</p>
+        <p><strong><a href="https://ajitkumarmaurya.github.io/#panel-association">My Association</a></strong> - Helped build member directories, circulars, polls, and association communications.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="skills">
+      <h2 id="skills">Technical Skills</h2>
+      <div class="details">
+        <p><strong>Mobile</strong> &nbsp; Native Android (Kotlin, Java, Android SDK), Flutter (Dart, BLoC, GoRouter), iOS</p>
+        <p><strong>Architecture</strong> &nbsp; Clean Architecture, MVVM, SOLID</p>
+        <p><strong>APIs and data</strong> &nbsp; REST, Retrofit, Dio, JWT, FastAPI, SQLite, Hive, MySQL</p>
+        <p><strong>Languages and tools</strong> &nbsp; Python, PHP, C#, Git, GitHub, Android Studio, VS Code, Xcode</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="open-source">
+      <h2 id="open-source">Open Source</h2>
+      <div class="details">
+        <p><strong><a href="https://github.com/AjitkumarMaurya/imdbkt">IMDbKT</a></strong> - Kotlin movie and TV metadata library with search, caching, and coroutine APIs.</p>
+        <p><strong><a href="https://github.com/AjitkumarMaurya/galleryImagePicker">Gallery Image Picker</a></strong> - Java Android image picker library and sample app.</p>
+        <p><strong><a href="https://github.com/AjitkumarMaurya/news_app_newsapi_io">News Reader</a></strong> - Flutter app exploring local storage and online/offline synchronization.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
