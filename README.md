@@ -10,7 +10,7 @@ From the repository root:
 python3 -m http.server 8000 --bind 0.0.0.0
 ```
 
-The main page is `index.html`. The gallery uses native page scrolling to move project cards through a sticky 3D scene on desktop. Touch layouts, reduced-motion preferences, and browsers without JavaScript use a project grid.
+The main page is `index.html`. The gallery uses native page scrolling to move project cards through a sticky 3D scene on wider screens with a pointer. Touch and narrow layouts keep a project grid and pan the covers as you scroll. The gallery controls and system reduced-motion preference can switch to a still layout, which also works without JavaScript.
 
 ## Source map
 

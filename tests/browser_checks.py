@@ -84,7 +84,7 @@ with sync_playwright() as playwright:
         assert 'noopener' in link.get_attribute('rel')
     passed('section links, public anchors, PDF downloads, and external-link attributes')
 
-    expect(page.locator('html')).to_have_class('js gallery-supported gallery-motion')
+    expect(page.locator('html')).to_have_class('js gallery-motion')
     stage = page.locator('.gallery-stage')
     card = page.locator('.gallery-card').nth(2)
     set_gallery_position(page, .05)
@@ -148,6 +148,7 @@ with sync_playwright() as playwright:
             assert not bounds['clippedCards'], (width, height, font_size, progress, bounds['clippedCards'])
 
     check_gallery_geometry(1920, 575, '')
+    check_gallery_geometry(784, 725, '')
     check_gallery_geometry(960, 680, '22px')
     page.locator('html').evaluate("(html) => html.style.removeProperty('font-size')")
     page.set_viewport_size({'width': 1440, 'height': 900})
@@ -201,7 +202,8 @@ with sync_playwright() as playwright:
     expect(page.locator('#apps')).to_be_focused()
     page.emulate_media(reduced_motion='no-preference')
     assert stage.evaluate('(element) => getComputedStyle(element).position') == 'relative'
-    expect(motion).not_to_be_visible()
+    expect(motion).to_be_visible()
+    expect(motion).to_be_enabled()
     passed('responsive layouts from 320px to 1920px, mobile gallery and menu')
 
     for width, height in [(320, 575), (960, 680)]:
@@ -242,6 +244,48 @@ with sync_playwright() as playwright:
     expect(artwork_error.locator('#dialog-original')).to_be_visible()
     passed('screenshot viewer recovers after an image request fails')
     context.close()
+
+    touch = browser.new_context(viewport={'width': 784, 'height': 725}, has_touch=True)
+    gallery_page = touch.new_page()
+    gallery_page.goto(f'{BASE}/#case-studies')
+    back_to_gallery = gallery_page.get_by_role('link', name='Back to project gallery')
+    expect(back_to_gallery).to_be_in_viewport()
+    positions = back_to_gallery.evaluate('''async link => {
+        const frames = [Math.round(scrollY)];
+        link.click();
+        for (let i = 0; i < 14; i++) {
+            await new Promise(resolve => requestAnimationFrame(resolve));
+            frames.push(Math.round(scrollY));
+        }
+        return frames;
+    }''')
+    assert len(set(positions)) >= 4, positions
+    expect(gallery_page).to_have_url(f'{BASE}/#project-gallery')
+    expect(gallery_page.locator('#project-gallery')).to_be_focused()
+    expect(gallery_page.locator('.gallery-toolbar')).to_be_in_viewport()
+    passed('case studies link back to the gallery with a smooth native transition')
+
+    for width, height in [(784, 725), (390, 844)]:
+        gallery_page.set_viewport_size({'width': width, 'height': height})
+        expect(gallery_page.locator('.gallery-stage')).to_have_css('position', 'relative')
+        first_card = gallery_page.locator('.gallery-card').first
+
+        def cover_y(center):
+            return first_card.evaluate('''async (card, center) => {
+                const box = card.getBoundingClientRect();
+                scrollTo({top: scrollY + box.top + box.height / 2 - innerHeight * center,
+                          behavior: 'instant'});
+                await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+                const cover = card.querySelector('img');
+                return new DOMMatrix(getComputedStyle(cover).transform).m42;
+            }''', center)
+
+        assert abs(cover_y(.73) - cover_y(.33)) > 10, (width, height)
+    gallery_page.emulate_media(reduced_motion='reduce')
+    expect(gallery_page.locator('.motion-toggle')).to_be_disabled()
+    expect(first_card.locator('img')).to_have_css('transform', 'none')
+    passed('scroll moves gallery images on touch screens, with a still reduced-motion layout')
+    touch.close()
 
     static = browser.new_context(java_script_enabled=False, viewport={'width': 390, 'height': 844})
     page = static.new_page()

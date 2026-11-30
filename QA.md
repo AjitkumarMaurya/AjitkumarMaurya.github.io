@@ -2,7 +2,7 @@
 
 ## Redesigned portfolio · 30 November 2026
 
-Chromium and WebKit each passed 17 local check groups, including four axe scans. The suite covers scroll-driven gallery depth, keyboard navigation, all five screenshot dialogs, image-load recovery, theme and motion preferences, shared project links, and the résumé download. It also checks viewport widths from 320px to 1920px, 200% text sizing, and the gallery with JavaScript disabled.
+Chromium and WebKit each passed 19 local check groups, including four axe scans. Animation checks cover the 3D gallery at a 784px pane width, smooth in-page navigation, and scroll-driven gallery covers at tablet and phone sizes. The suite covers scroll-driven gallery depth, keyboard navigation, all five screenshot dialogs, image-load recovery, theme and motion preferences, shared project links, and the résumé download. It also checks viewport widths from 320px to 1920px, 200% text sizing, and the gallery with JavaScript disabled.
 
 Firefox’s Playwright browser failed to start on this Mac. Run the [browser checks](tests/browser_checks.py) against the local server to reproduce the completed checks.
 

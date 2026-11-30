@@ -108,9 +108,9 @@ dialog.addEventListener('close', () => {
   lastArtwork?.focus({ preventScroll: true });
 });
 
-// Use the card grid by default. Pin the gallery only where there's space for a camera view.
+// Move covers as the grid scrolls, or pin the gallery when there is space for a 3D view.
 const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
-const galleryQuery = matchMedia('(width > 900px) and (min-height: 570px) and (pointer: fine)');
+const galleryQuery = matchMedia('(min-width: 740px) and (min-height: 570px) and (pointer: fine)');
 const motionButton = $('.motion-toggle');
 const gallery = $('.gallery');
 const track = $('.gallery-track');
@@ -139,9 +139,25 @@ function clamp(value, min, max) {
 }
 
 function updateGallery() {
-  if (!galleryEnabled) return;
+  if (root.dataset.motion !== 'on') return;
   const trackRect = track.getBoundingClientRect();
   if (trackRect.bottom < 0 || trackRect.top > innerHeight) return;
+
+  if (!galleryEnabled) {
+    // Measure the stationary card so translating its cover never changes scroll progress.
+    const distance = innerHeight * .5;
+    const positions = cards.map(card => {
+      const bounds = card.getBoundingClientRect();
+      return clamp((bounds.top + bounds.height / 2 - distance) / distance, -1, 1);
+    });
+    const closest = Math.min(...positions.map(Math.abs));
+    for (const [index, card] of cards.entries()) {
+      const position = positions[index];
+      card.style.setProperty('--cover-shift', `${position * -15}%`);
+      card.toggleAttribute('data-current', Math.abs(position) === closest && closest < .65);
+    }
+    return;
+  }
 
   const pinTop = Number.parseFloat(getComputedStyle(stage).top);
   const distance = trackRect.height - stage.offsetHeight;
@@ -201,7 +217,7 @@ if ('IntersectionObserver' in window) {
       entry.target.classList.add('in-view');
       reveals.unobserve(entry.target);
     }
-  }, { threshold: 0, rootMargin: '0px 0px -32px 0px' });
+  }, { threshold: 0, rootMargin: '0px 0px -60px 0px' });
   $$('[data-reveal]').forEach(element => reveals.observe(element));
 }
 
@@ -234,8 +250,8 @@ function updateScroll() {
   const max = root.scrollHeight - innerHeight;
   root.style.setProperty('--progress', `${max > 0 ? (scrollY / max) * 100 : 0}%`);
   backTop.classList.toggle('visible', scrollY > 700);
-  if (galleryEnabled && scrollY < hero.offsetHeight) {
-    heroImage.style.setProperty('--hero-shift', `${scrollY * .085}px`);
+  if (root.dataset.motion === 'on' && scrollY < hero.offsetHeight) {
+    heroImage.style.setProperty('--hero-shift', `${scrollY * .09}px`);
   }
   updateGallery();
   updateActiveSection();
@@ -254,7 +270,6 @@ function syncMotion() {
     innerHeight - header.offsetHeight >= Math.max(420, 25 * fontSize);
   galleryEnabled = galleryFits && !paused;
   root.dataset.motion = paused ? 'off' : 'on';
-  root.classList.toggle('gallery-supported', galleryFits);
   root.classList.toggle('gallery-motion', galleryEnabled);
   motionButton.disabled = motionQuery.matches;
   motionButton.setAttribute('aria-pressed', String(paused));
@@ -276,6 +291,22 @@ galleryQuery.addEventListener('change', syncMotion);
 addEventListener('scroll', requestScrollUpdate, { passive: true });
 addEventListener('resize', syncMotion);
 addEventListener('hashchange', requestScrollUpdate);
+
+// Enable smooth fragment scrolling only after an in-page link is activated.
+let smoothScrollTimer;
+document.addEventListener('click', event => {
+  if (root.dataset.motion !== 'on' || event.defaultPrevented || event.button !== 0 ||
+      event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || !document.getElementById(link.hash.slice(1))) return;
+  clearTimeout(smoothScrollTimer);
+  if (link.matches('.skip-link')) {
+    root.classList.remove('smooth-jump');
+    return;
+  }
+  root.classList.add('smooth-jump');
+  smoothScrollTimer = setTimeout(() => root.classList.remove('smooth-jump'), 1200);
+});
 
 function syncHeader() {
   root.style.setProperty('--sticky-header-height', `${header.offsetHeight}px`);
