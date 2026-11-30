@@ -1,5 +1,13 @@
 # Portfolio QA report
 
+## Redesigned portfolio · 30 November 2026
+
+Chromium and WebKit each passed 17 local check groups, including four axe scans. The suite covers scroll-driven gallery depth, keyboard navigation, all five screenshot dialogs, image-load recovery, theme and motion preferences, shared project links, and the résumé download. It also checks viewport widths from 320px to 1920px, 200% text sizing, and the gallery with JavaScript disabled.
+
+Firefox’s Playwright browser failed to start on this Mac. Run the [browser checks](tests/browser_checks.py) against the local server to reproduce the completed checks.
+
+## Earlier portfolio · 4 November 2026
+
 Validated 4 November 2026 against the local working tree in Chromium 155. The checks below were completed locally before publication. Deployment status is separate from these local validation results. Machine-readable results are in [tests/qa-results.json](tests/qa-results.json).
 
 ## Delivered
