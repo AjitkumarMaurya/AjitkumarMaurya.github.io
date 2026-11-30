@@ -292,6 +292,8 @@ html:not(.js) .header { position: static; }
 
 .work-section { padding-top: clamp(3.25rem, 6.5vw, 6rem); }
 .gallery { color: var(--stage-ink); --accent: var(--lime); }
+.gallery:focus-visible { outline: none; }
+.gallery:focus-visible .gallery-toolbar { outline: 2px solid var(--accent); outline-offset: -2px; }
 .gallery-stage {
   position: relative;
   background: var(--stage);
@@ -357,9 +359,9 @@ html:not(.js) .header { position: static; }
 .gallery-card img { object-fit: cover; transition: scale .35s ease; }
 .gallery-card::after {
   content: "";
-  background: linear-gradient(0deg, #090b08 0%, rgba(9, 11, 8, .88) 27%, transparent 78%);
+  background: linear-gradient(0deg, #090b08 0%, #090b08e4 23%, #090b0833 56%, transparent 79%);
 }
-.gallery-card-copy { grid-area: card; display: grid; padding: clamp(.8rem, 1.4vw, 1.15rem); line-height: 1.16; }
+.gallery-card-copy { grid-area: card; display: grid; padding: clamp(.8rem, 1.4vw, 1.15rem); line-height: 1.16; text-shadow: 0 1px 4px #000; }
 .gallery-card-copy > span { color: #e5e8d6; font-size: clamp(.75rem, 1vw, .9rem); margin-bottom: .3rem; }
 .gallery-card strong { font-size: clamp(1.1rem, 1.78vw, 1.65rem); font-weight: 730; letter-spacing: -.035em; }
 .gallery-card:hover, .gallery-card:focus-visible { border-color: var(--lime); }
@@ -385,11 +387,11 @@ html:not(.js) .header { position: static; }
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(ellipse at 50% 51%, #7b91442c, transparent 58%),
-    repeating-radial-gradient(ellipse at 50% 51%, transparent 0 69px, #828e5e24 70px 71px, transparent 72px 139px),
-    linear-gradient(90deg, transparent calc(50% - .5px), #828e5e36 50%, transparent calc(50% + .5px)),
-    linear-gradient(0deg, transparent calc(49% - .5px), #828e5e36 49%, transparent calc(49% + .5px)),
-    linear-gradient(#1b1e17, #10120e);
+    radial-gradient(ellipse at 50% 51%, #789a3a35, transparent 62%),
+    repeating-radial-gradient(ellipse at 50% 51%, transparent 0 69px, #95b45b27 70px 71px, transparent 72px 139px),
+    linear-gradient(90deg, transparent calc(50% - .5px), #82965d55 50%, transparent calc(50% + .5px)),
+    linear-gradient(0deg, transparent calc(49% - .5px), #82965d4d 49%, transparent calc(49% + .5px)),
+    linear-gradient(145deg, #22271a, #11150e 62%, #181e11);
 }
 .gallery-motion .gallery-toolbar {
   position: relative;
@@ -400,7 +402,7 @@ html:not(.js) .header { position: static; }
 [data-motion="on"]:not(.gallery-motion) .gallery-card img {
   transform: translateY(var(--cover-shift, 0%)) scale(1.32);
 }
-[data-motion="on"] .gallery-card[data-current] { border-color: #b0bc80; }
+[data-motion="on"] .gallery-card[data-current] { border-color: #c9e881; }
 [data-motion="on"] .gallery-card:is(:hover, :focus-visible) { border-color: var(--lime); }
 .gallery-motion .gallery-grid {
   position: relative;
@@ -514,7 +516,16 @@ html:not(.js) .header { position: static; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: .55;
+  opacity: .78;
+}
+.flagship-frame-wrap::after, .compact-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at center, transparent 12%, #080d08b5 95%),
+    linear-gradient(0deg, #0b100bb8, transparent 55%);
 }
 .screenshot {
   position: relative;
@@ -754,12 +765,15 @@ html:not(.js) .header { position: static; }
     position: relative;
     inset: auto;
     margin-inline: calc(0px - var(--gutter));
-    margin-top: -.25rem;
-    height: clamp(13rem, 57vw, 20rem);
+    margin-top: .25rem;
+    height: clamp(13.5rem, 62vw, 22rem);
   }
-  .hero-visual img { object-position: 70% 49%; }
-  .hero-visual::after, [data-theme="light"] .hero-visual::after {
-    background: linear-gradient(0deg, var(--bg), transparent 24%, transparent 65%, var(--bg));
+  .hero-visual img { object-position: center 27%; }
+  .hero-visual::after {
+    background: linear-gradient(0deg, var(--bg), transparent 20%, transparent 86%, var(--bg));
+  }
+  [data-theme="light"] .hero-visual::after {
+    background: linear-gradient(0deg, var(--bg), transparent 24%, transparent 76%, var(--bg));
   }
   .hero-frame { display: flex; flex-direction: column; }
   .hero-visual { order: 1; }
