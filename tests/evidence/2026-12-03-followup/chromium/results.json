@@ -1,0 +1,114 @@
+{
+  "browser": "chromium",
+  "started_at": "2026-12-03T10:37:27.898098+00:00",
+  "sha256": {
+    "index.html": "84a637bb39fc7a7c67e981d523686ecfd6206108c2a86fb11b7dd7692e371e8f",
+    "assets/styles.css": "4bd385b11096f531a911ced56e0b1bd9602c1c35ad09705f53268e31c7ec8897",
+    "assets/app.js": "a20c32dcf5b48d64fa7a0aba673cb933238e1a8f4bc30d2a73a12aa40099fb73",
+    "tests/browser_checks.py": "7cb02fa580ac71ab185b6adbc9198cba1e5aae3c57053f09d4f44e01428d5581"
+  },
+  "passed": [
+    "seven sections, five case studies and anchors, six repositories, and PDF downloads",
+    "axe accessibility, desktop light home",
+    "name-led hero, role, decoded artwork, and first-screen project action",
+    "first contribution is 819px below the work section",
+    "keyboard project index link opens the case study and browser Back returns",
+    "axe accessibility, desktop screenshot dialog",
+    "native screenshot dialog, Escape, and restored focus",
+    "all five official screenshots decode and dialog focus returns",
+    "failed artwork displays recovery text and the next screenshot opens",
+    "project hover animation moves the direction cue without resizing the row",
+    "axe accessibility, desktop dark with reduced motion",
+    "manual pause persists, resume works, and OS reduced motion takes effect",
+    "axe accessibility, desktop dark home",
+    "theme override persists and system updates keep an explicit choice",
+    "11 screen widths from 320px to 1920px, including short landscape, reflow without overflow",
+    "first contribution is 817px below the work section on a 390px phone",
+    "axe accessibility, mobile light with navigation open",
+    "mobile menu opens, closes with Escape, and follows a focused link",
+    "direct Lens MyCo link exposes its title and contribution on mobile",
+    "200% text enlargement reflows the hero, projects, navigation, and contact",
+    "copy success and denial produce visible recovery feedback",
+    "direct desktop links land below the sticky header",
+    "performance entries recorded for the local page load",
+    "no page errors or missing local assets",
+    "navigation, five raw screenshots, contributions, and repositories work without JS",
+    "touch taps open a project, show its contribution, and close the screenshot",
+    "first visit follows light and dark system themes and live system changes",
+    "theme and motion toggles still work when browser storage is denied",
+    "readable r\u00e9sum\u00e9 page, print action, PDF link, and narrow viewport",
+    "axe accessibility, mobile r\u00e9sum\u00e9",
+    "all five stories stack below 900px, pair at 900px, and expose evidence before store links",
+    "standalone controls meet 44px in both dimensions; phone hero and both actions fit",
+    "five enlarged-text destinations land visibly below the sticky header at both phone sizes",
+    "clipboard races keep the latest result; retry, timer, fallback cleanup and focus pass",
+    "section and story use 200ms opacity cues, still overrides, native reload and Back",
+    "hero waits for artwork, enters once for 240ms, and stays still on failure, pause or OS reduce",
+    "five real keyboard/touch activations, pointer-specific motion and DPR 1/3 image transfers at 390px"
+  ],
+  "accessibility": [
+    {
+      "state": "desktop light home",
+      "violations": []
+    },
+    {
+      "state": "desktop screenshot dialog",
+      "violations": []
+    },
+    {
+      "state": "desktop dark with reduced motion",
+      "violations": []
+    },
+    {
+      "state": "desktop dark home",
+      "violations": []
+    },
+    {
+      "state": "mobile light with navigation open",
+      "violations": []
+    },
+    {
+      "state": "mobile r\u00e9sum\u00e9",
+      "violations": []
+    }
+  ],
+  "performance": [
+    {
+      "lcp": 80,
+      "cls": 0.00014440264917695472,
+      "localImageBytes": 660645,
+      "decodedImages": 16
+    }
+  ],
+  "browser_version": "148.0.7778.96",
+  "distance_apps_to_myco_contribution_px": 819,
+  "distance_mobile_apps_to_myco_contribution_px": 817,
+  "responsive_images": [
+    {
+      "dpr": 1,
+      "transfer_bytes": 5080,
+      "response_body_bytes": 3580,
+      "hero": "hero-mobile.webp",
+      "thumbnails": [
+        "myco-48.webp",
+        "lens-48.webp",
+        "society-48.webp",
+        "fincasys-48.webp",
+        "association-48.webp"
+      ]
+    },
+    {
+      "dpr": 3,
+      "transfer_bytes": 21504,
+      "response_body_bytes": 20004,
+      "hero": "hero-960.webp",
+      "thumbnails": [
+        "myco-144.webp",
+        "lens-144.webp",
+        "society-144.webp",
+        "fincasys-144.webp",
+        "association-144.webp"
+      ]
+    }
+  ]
+}

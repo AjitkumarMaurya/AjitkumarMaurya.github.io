@@ -1,5 +1,81 @@
 # Portfolio QA report
 
+## Mobile engineering artwork · 3 December 2026
+
+Chromium and WebKit each decoded one hero image at 390, 660 and 1440 CSS px. The 390 px phone at DPR 3 selected the 46,908-byte AVIF. A visual inspection of the 660 px layout confirmed that the interface layers and processor are both visible. The share card was regenerated with the same illustration.
+
+## Earlier street illustration · 3 December 2026
+
+This version showed a miniature street and an attendance kiosk inside a blue phone. The share card uses the same illustration. Chromium 148 and WebKit 26.4 each decoded exactly one hero image per fresh load at 390, 631, 660, 784 and 1440 CSS px. Both engines selected the 55,562-byte AVIF on a 390 px phone at DPR 3. Both hero actions fit in the phone’s first viewport, reduced motion kept the artwork opaque, and no tested layout overflowed horizontally. A separate forced-format check decoded the WebP fallback in each engine. The performance comparison and captures in the following entry describe the earlier artwork.
+
+## Verification follow-up · 3 December 2026
+
+**Chromium 148.0.7778.96 and WebKit 26.4 each passed 37 browser check groups with exit code 0.** Tested the local working tree on `7e7aea0` using Playwright 1.60.0. Each engine ran six axe-core 4.14.1 scans. All six returned zero violations in desktop light, desktop dark, actual dark with reduced motion, the open screenshot dialog, the open phone menu, and the mobile HTML résumé. The previous redesign entry's scan labeled dark with reduced motion had used the light theme. The updated runner asserts the rendered color and motion state before that scan.
+
+The browser reports include UTC timestamps, engine versions, tested interactions, and SHA-256 hashes for the page, CSS, JS and suite. The tested homepage hash begins `84a637bb39fc`. [Chromium report](tests/evidence/2026-12-03-followup/chromium/results.json) · [WebKit report](tests/evidence/2026-12-03-followup/webkit/results.json)
+
+### UI, keyboard and motion
+
+| Check | Observed result |
+| --- | --- |
+| Phone and desktop layout | At 390 × 844 both hero actions fit above the 4:3 image. Visible standalone actions reached 44 × 44 px at 320, 390, 784 and 1440 px, including the open mobile menu. The first MyCo contribution starts 817 px below the work section on the phone and 819 px at 1440 × 900. Both fit within the specified distance. |
+| Story reading order | All five stories stack below 900 px and pair text and artwork at 900 px. Checked 649, 650, 651, 784, 899, 900 and 901 px. Title, purpose and contribution precede the official image, caption and store link. Each original screenshot still opens. |
+| Enlarged text and fragments | At 320 × 575 and 390 × 844 with a 32 px root font, following links to About, Expertise, the index, Lens and Contact focused each target and exposed meaningful content below the header. At 320 × 575, Expertise’s heading started at about 396 px in Chromium and 388 px in WebKit. The suite also checks native hash URLs, reload visibility and Back. |
+| Keyboard and touch | Keyboard opening the compact menu focuses Work. Real Tab moves to About, Shift+Tab returns to Work, Enter follows it, and Escape restores focus to the trigger. All five project rows were activated by keyboard and emulated touch at 390 px. The dialog close button and Escape returned focus to the invoking screenshot. |
+| Animation and theme | A delayed hero showed one 240 ms entrance after its image decoded. A failed image, manual pause and OS reduced motion produced no entrance. Toggling motion did not replay it. At the same width the arrow translated 3 px for a fine pointer and stayed still on touch. Section and project rules used 200 ms opacity cues with an immediate still state. The icon, button label, pressed state and theme color agreed for system and explicit themes. |
+| Copy email | Controlled clipboard writes covered both out-of-order completions, rejection, retry and timeout. Only the newest result remained visible. The textarea fallback cleaned up and restored keyboard focus on success, denial and exception. Spoken announcements await human verification. |
+
+### Recorded views
+
+| Capture | Chromium | WebKit |
+| --- | --- | --- |
+| Desktop light · 1440 × 900 | [View](tests/evidence/2026-12-03-followup/chromium/desktop-light-home.png) | [View](tests/evidence/2026-12-03-followup/webkit/desktop-light-home.png) |
+| Desktop dark · 1440 × 900 | [View](tests/evidence/2026-12-03-followup/chromium/desktop-dark-home.png) | [View](tests/evidence/2026-12-03-followup/webkit/desktop-dark-home.png) |
+| Phone light · 390 × 844 | [View](tests/evidence/2026-12-03-followup/chromium/mobile-light-home.png) | [View](tests/evidence/2026-12-03-followup/webkit/mobile-light-home.png) |
+| Phone dark · 390 × 844 | [View](tests/evidence/2026-12-03-followup/chromium/mobile-dark-home.png) | [View](tests/evidence/2026-12-03-followup/webkit/mobile-dark-home.png) |
+| Tablet Lens story · 784 × 725 | [View](tests/evidence/2026-12-03-followup/chromium/tablet-lens.png) | [View](tests/evidence/2026-12-03-followup/webkit/tablet-lens.png) |
+| Expertise at 200% · 320 × 575 | [View](tests/evidence/2026-12-03-followup/chromium/enlarged-expertise.png) | [View](tests/evidence/2026-12-03-followup/webkit/enlarged-expertise.png) |
+
+### Cold mobile comparison
+
+Compared the saved **pre-fix redesign** with the fixed working tree, alternating three loads of each on identical Python loopback servers. Each load used a new Chromium context with cache disabled, 390 × 844, DPR 3, touch, 4× CPU slowdown, 150 ms latency, 200,000 bytes/s down and 93,800 bytes/s up. Recorded image transfers after network idle, fonts ready and a further 1.2 seconds, before scrolling. [All six measurements and per-image bytes](tests/evidence/2026-12-03-followup/mobile-performance.json)
+
+| Metric | Before fixes | After fixes |
+| --- | ---: | ---: |
+| LCP samples (ms) | 1060 / 1056 / 1060 | 1064 / 1064 / 1064 |
+| Median LCP | 1.060 s | 1.064 s |
+| Median CLS | 0.00050 | 0.00059 |
+| Initial image transfer | 414,801 bytes | 180,137 bytes |
+| Five index thumbnails | 256,168 bytes | 21,504 bytes |
+| Hero requests per load | 1 | 1 |
+
+Initial image transfer fell by **234,664 bytes (56.6%)**. The five 144 px candidates account for the full reduction. The remaining transfers were the hero (48,926 bytes), MyCo icon (12,967) and official screenshot (96,740). Both snapshots met the local targets of 2.5 s LCP and 0.10 CLS. Fresh DPR 1 contexts selected the five 48 px candidates. WebKit exposed response payloads of 3,580 bytes at DPR 1 and 20,004 at DPR 3. Its resource timing API reported zero transfer size for those thumbnails, so the transfer comparison above uses Chromium.
+
+### Reproduce and interpret the checks
+
+Use the pinned environment commands in the [upgrade plan](PORTFOLIO_UPGRADE_PLAN.md#verification). With the local server, configured Python and `AXE_PATH` ready, run:
+
+```sh
+PORTFOLIO_BROWSER=chromium python tests/browser_checks.py
+PORTFOLIO_BROWSER=webkit python tests/browser_checks.py
+# With the pre-fix redesign and candidate served on the indicated local ports:
+python tests/mobile_performance.py http://127.0.0.1:49584/ http://127.0.0.1:49575/
+```
+
+The browser runner defaults to port 8000. Use `PORTFOLIO_URL` for another address and `PORTFOLIO_QA_DIR` to choose the engine-specific reports and screenshot root. The saved reports above came from port 49575. These measurements describe local browser and emulated mobile behavior.
+
+**Pending manual checks.** Human VoiceOver announcement verification was deferred at the owner's request. Physical-device behavior remains unverified. Native Safari 27.2 WebDriver timed out creating an automation session. The OS keyboard UI mode was 0 and the Safari Tab-to-links preference had no explicit override. The native Safari run with full keyboard navigation enabled remains open. The separate Playwright WebKit keyboard test passed without forcing focus onto the first menu link in the test.
+
+## Portfolio redesign · 3 December 2026
+
+Implemented the redesigned light/dark system, name-led hero, five-row project index, contribution-first case studies, responsive official screenshots, updated share card and tagged résumé export. This release replaces the 3D scroll gallery with direct links and keeps the static, no-build GitHub Pages setup.
+
+Chromium 148 and WebKit 26.4 each passed **29 browser check groups** using Playwright 1.60, including **five axe-core 4.14.1 scans per engine with zero reported violations**. The suite covers 320–1920 px layouts, short landscape, keyboard and touch project links, mobile menu and direct project links, 200% text size, reduced motion, both themes and live system preferences, all five screenshot dialogs, image failure recovery, storage denial, clipboard success/failure, JavaScript-disabled access, résumé printing and the tagged PDF download. Main-page browser runs had no uncaught JavaScript errors or missing local resources.
+
+The first MyCo contribution appeared 797 px below the work section at 1440 px and 785 px below it on a 390 px phone. The final local Chromium run recorded LCP 88 ms, CLS 0.00014, and 911,733 transfer bytes for local images loaded during that page run. Those timing and byte counts are local lab results from the Python development server, not production or field measurements.
+
+Regenerated and inspected the 1200 × 630 PNG share card. The résumé PDF is one tagged A4 page and retains selectable contact, experience, projects, and links. A human screen-reader session and production deployment were not part of this verification.
+
 ## Redesigned portfolio · 30 November 2026
 
 Chromium and WebKit each passed 20 local check groups, including four axe scans. Animation checks cover the 3D gallery at a 784px pane width, smooth in-page navigation, and scroll-driven gallery covers at tablet and phone sizes. A high-density phone check verifies that the hero, gallery, and case studies select smaller WebP assets. The suite covers scroll-driven gallery depth, keyboard navigation, all five screenshot dialogs, image-load recovery, theme and motion preferences, shared project links, and the résumé download. It also checks viewport widths from 320px to 1920px, 200% text sizing, and the gallery with JavaScript disabled.

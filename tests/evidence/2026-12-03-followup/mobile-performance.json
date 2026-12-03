@@ -1,0 +1,251 @@
+{
+  "browser": "148.0.7778.96",
+  "runs": [
+    {
+      "run": 1,
+      "snapshot": "before",
+      "lcp": 1060,
+      "images": [
+        {
+          "path": "/assets/gallery/hero-960.webp",
+          "bytes": 48926
+        },
+        {
+          "path": "/assets/gallery/myco-mobile.webp",
+          "bytes": 41342
+        },
+        {
+          "path": "/assets/gallery/lens-mobile.webp",
+          "bytes": 37958
+        },
+        {
+          "path": "/assets/gallery/society-mobile.webp",
+          "bytes": 86150
+        },
+        {
+          "path": "/assets/screenshots/myco-icon.jpg",
+          "bytes": 12967
+        },
+        {
+          "path": "/assets/gallery/association-mobile.webp",
+          "bytes": 28776
+        },
+        {
+          "path": "/assets/gallery/fincasys-mobile.webp",
+          "bytes": 61942
+        },
+        {
+          "path": "/assets/screenshots/myco-screen.jpg",
+          "bytes": 96740
+        }
+      ],
+      "cls": 0.000498243169619897,
+      "image_bytes": 414801
+    },
+    {
+      "run": 1,
+      "snapshot": "after",
+      "lcp": 1064,
+      "images": [
+        {
+          "path": "/assets/gallery/hero-960.webp",
+          "bytes": 48926
+        },
+        {
+          "path": "/assets/gallery/thumbnails/myco-144.webp",
+          "bytes": 4040
+        },
+        {
+          "path": "/assets/gallery/thumbnails/lens-144.webp",
+          "bytes": 4618
+        },
+        {
+          "path": "/assets/gallery/thumbnails/society-144.webp",
+          "bytes": 5454
+        },
+        {
+          "path": "/assets/gallery/thumbnails/fincasys-144.webp",
+          "bytes": 4322
+        },
+        {
+          "path": "/assets/gallery/thumbnails/association-144.webp",
+          "bytes": 3070
+        },
+        {
+          "path": "/assets/screenshots/myco-icon.jpg",
+          "bytes": 12967
+        },
+        {
+          "path": "/assets/screenshots/myco-screen.jpg",
+          "bytes": 96740
+        }
+      ],
+      "cls": 0.0005939877110355297,
+      "image_bytes": 180137
+    },
+    {
+      "run": 2,
+      "snapshot": "before",
+      "lcp": 1056,
+      "images": [
+        {
+          "path": "/assets/gallery/hero-960.webp",
+          "bytes": 48926
+        },
+        {
+          "path": "/assets/gallery/myco-mobile.webp",
+          "bytes": 41342
+        },
+        {
+          "path": "/assets/gallery/lens-mobile.webp",
+          "bytes": 37958
+        },
+        {
+          "path": "/assets/gallery/fincasys-mobile.webp",
+          "bytes": 61942
+        },
+        {
+          "path": "/assets/gallery/society-mobile.webp",
+          "bytes": 86150
+        },
+        {
+          "path": "/assets/screenshots/myco-icon.jpg",
+          "bytes": 12967
+        },
+        {
+          "path": "/assets/gallery/association-mobile.webp",
+          "bytes": 28776
+        },
+        {
+          "path": "/assets/screenshots/myco-screen.jpg",
+          "bytes": 96740
+        }
+      ],
+      "cls": 0.000498243169619897,
+      "image_bytes": 414801
+    },
+    {
+      "run": 2,
+      "snapshot": "after",
+      "lcp": 1064,
+      "images": [
+        {
+          "path": "/assets/gallery/hero-960.webp",
+          "bytes": 48926
+        },
+        {
+          "path": "/assets/gallery/thumbnails/myco-144.webp",
+          "bytes": 4040
+        },
+        {
+          "path": "/assets/gallery/thumbnails/lens-144.webp",
+          "bytes": 4618
+        },
+        {
+          "path": "/assets/gallery/thumbnails/society-144.webp",
+          "bytes": 5454
+        },
+        {
+          "path": "/assets/gallery/thumbnails/fincasys-144.webp",
+          "bytes": 4322
+        },
+        {
+          "path": "/assets/gallery/thumbnails/association-144.webp",
+          "bytes": 3070
+        },
+        {
+          "path": "/assets/screenshots/myco-icon.jpg",
+          "bytes": 12967
+        },
+        {
+          "path": "/assets/screenshots/myco-screen.jpg",
+          "bytes": 96740
+        }
+      ],
+      "cls": 0.0005939877110355297,
+      "image_bytes": 180137
+    },
+    {
+      "run": 3,
+      "snapshot": "before",
+      "lcp": 1060,
+      "images": [
+        {
+          "path": "/assets/gallery/hero-960.webp",
+          "bytes": 48926
+        },
+        {
+          "path": "/assets/gallery/lens-mobile.webp",
+          "bytes": 37958
+        },
+        {
+          "path": "/assets/gallery/myco-mobile.webp",
+          "bytes": 41342
+        },
+        {
+          "path": "/assets/gallery/association-mobile.webp",
+          "bytes": 28776
+        },
+        {
+          "path": "/assets/gallery/fincasys-mobile.webp",
+          "bytes": 61942
+        },
+        {
+          "path": "/assets/gallery/society-mobile.webp",
+          "bytes": 86150
+        },
+        {
+          "path": "/assets/screenshots/myco-icon.jpg",
+          "bytes": 12967
+        },
+        {
+          "path": "/assets/screenshots/myco-screen.jpg",
+          "bytes": 96740
+        }
+      ],
+      "cls": 0.000498243169619897,
+      "image_bytes": 414801
+    },
+    {
+      "run": 3,
+      "snapshot": "after",
+      "lcp": 1064,
+      "images": [
+        {
+          "path": "/assets/gallery/hero-960.webp",
+          "bytes": 48926
+        },
+        {
+          "path": "/assets/gallery/thumbnails/myco-144.webp",
+          "bytes": 4040
+        },
+        {
+          "path": "/assets/gallery/thumbnails/lens-144.webp",
+          "bytes": 4618
+        },
+        {
+          "path": "/assets/gallery/thumbnails/society-144.webp",
+          "bytes": 5454
+        },
+        {
+          "path": "/assets/gallery/thumbnails/fincasys-144.webp",
+          "bytes": 4322
+        },
+        {
+          "path": "/assets/gallery/thumbnails/association-144.webp",
+          "bytes": 3070
+        },
+        {
+          "path": "/assets/screenshots/myco-icon.jpg",
+          "bytes": 12967
+        },
+        {
+          "path": "/assets/screenshots/myco-screen.jpg",
+          "bytes": 96740
+        }
+      ],
+      "cls": 0.0005939877110355297,
+      "image_bytes": 180137
+    }
+  ]
+}

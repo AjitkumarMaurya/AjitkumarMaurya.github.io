@@ -10,20 +10,21 @@ From the repository root:
 python3 -m http.server 8000 --bind 0.0.0.0
 ```
 
-The main page is `index.html`. The gallery uses native page scrolling to move project cards through a sticky 3D scene on wider screens with a pointer. Touch and narrow layouts keep a project grid and pan the covers as you scroll. The gallery controls and system reduced-motion preference can switch to a still layout, which also works without JavaScript.
+The main page is `index.html`. Five compact project links lead directly to case studies with the contribution before each official app screenshot. The layout supports light and dark system themes, a manual theme toggle, reduced-motion preferences, keyboard navigation, and no-JavaScript links.
 
 ## Source map
 
 - `index.html`: semantic sections, project gallery, case studies, selected repositories and metadata. Existing public section anchors are retained.
 - `assets/styles.css`: theme tokens, shared components, responsive layouts and reduced-motion behavior.
-- `assets/app.js`: navigation, theme persistence, the scroll-driven gallery, motion controls and artwork dialogs.
-- `assets/gallery/`: responsive WebP hero artwork and five editorial project covers, with smaller sources for phones.
+- `assets/app.js`: navigation, theme and motion preferences, artwork dialogs and clipboard feedback.
+- `assets/gallery/`: responsive AVIF hero artwork with WebP fallbacks and five editorial project covers, with smaller sources for phones.
 - `assets/screenshots/`: official app artwork shown in the case studies.
 - `assets/repositories.json`: former repository-browser snapshot. The curated open-source entries are rendered directly in `index.html`.
 - `assets/products.json`: original artwork URLs and store links retained for provenance and local caching.
 - `resume.html`: editable professional profile source. It intentionally contains no invented employment dates, employers or education.
 - `assets/ajit-kumar-maurya-profile.pdf`: downloadable, single-page tagged profile generated from `resume.html`.
 - `assets/social-card.html` / `.png`: sharing card source and export.
+- `PORTFOLIO_UPGRADE_PLAN.md`: design notes, implementation history, and reproducible Miro-board handoff.
 
 Update contact details in both the main page and profile, and regenerate exports after profile changes. The confirmed email is `ajitmauray@gmail.com`. LinkedIn is omitted because no verified URL was supplied. Skills and the 7+ years of experience are user-supplied; app descriptions, publishers, artwork links and repository descriptions are retained from the original portfolio and public profile. Product contributions are distinguished from organizational ownership. Product-specific Kotlin/Flutter stack claims are avoided where the available evidence only establishes Android.
 
@@ -41,15 +42,17 @@ To include axe-core scans, set `AXE_PATH` to an installed `axe.min.js`:
 AXE_PATH=/tmp/portfolio-audit/node_modules/axe-core/axe.min.js python3 tests/browser_checks.py
 ```
 
-The suite checks scrolling and keyboard navigation in the gallery, the static fallback, reduced motion, both themes, screenshot loading and recovery, shared project links, and responsive layouts up to 200% text size. It writes results to `/tmp/portfolio-browser-results.json`. [QA.md](QA.md) records verification for the redesigned portfolio and the earlier release.
+The suite checks direct project links, contribution order, the native screenshot dialog and recovery, keyboard/mobile navigation, clipboard success and failure, both themes and system preferences, reduced motion, image decoding, JavaScript-disabled navigation, and responsive layouts through 200% text sizing. It includes optional axe-core scans and saves reports and captures in a separate directory for each engine under `/tmp/portfolio-qa/`. Set `PORTFOLIO_QA_DIR` to choose another output root. [QA.md](QA.md) records verification for the redesigned portfolio and the earlier release.
 
 ## Generate assets
 
-With the server running and Python Playwright available:
+With the server running on port 8000 and Python Playwright available:
 
 ```sh
 python3 tools/generate_exports.py
 ```
+
+The export script uses Playwright's managed Chromium. Set `PORTFOLIO_CHROMIUM_EXECUTABLE` to use a local system browser instead.
 
 To cache the original Google Play icons/screenshots as local optimized WebP files, after enabling HTTPS access to `play-lh.googleusercontent.com`:
 
@@ -72,7 +75,7 @@ Product names, icons and Google Play screenshots belong to their respective publ
 <details>
 <summary>ImageGen prompts</summary>
 
-- **Hero**. Landscape 4:3 photographic technology campaign hero for a senior Android and Flutter engineer's portfolio. Build an original, photoreal studio sculpture with two unbranded graphite smartphones suspended in precise offset alignment above a black slate pedestal. Front phone faces camera at a three-quarter angle and slightly tilts up; its display is pure dark glass with a refined luminous acid-lime concentric topographic pattern, no interface, no text. Rear device shows satin titanium edge and dark back, supporting the main silhouette. A single thin lime light ribbon passes through the composition like a motion-study exposure. Rich layered black and charcoal tones, exceptionally crisp metallic highlights, subtle reflected shadow, strong recognizable phone silhouette even on mobile, restrained warm stone surface, distinctly premium editorial product photography. Devices occupy center-right between 45% and 84% of frame width; leave the far left dark and quiet for overlaid website text. Keep the whole sculpture clear of top and right edges so it survives a wide crop. Image only, no typography, markings, logos, people, border, or watermark.
+- **Hero**. Square editorial hero artwork for a senior mobile software engineer's portfolio. Show a mobile app under inspection: a single graphite Android-style handset in a precise three-quarter exploded view, floating over a deep midnight-blue work surface. Above the main chassis separate two wafer-thin glass UI layers by small, clear gaps: a crisp cobalt interface grid with an ivory activity graph and amber touch point, and a translucent wireframe displaying component bounds and alignment guides. Beneath them, reveal a realistic printed circuit board, a square silicon processor, finely etched copper traces and machined metal edges. Fine cyan registration lines connect matching points across the three layers, like an engineer's layout inspector made physical. Strong central diagonal rising from lower left to upper right, generous clearance around the core assembly; center the key chip and interface inside the middle 60 percent for portrait and landscape crops. A tight closeup with a clear silhouette even at thumbnail size. Premium industrial product photography meets a technical cutaway, crisp machined details, cool cobalt and teal rim light, a few warm copper highlights, restrained matte studio backdrop, luminous but legible. No people, buildings, city scene, text, logos, labels, laptops, decorative symbols or watermarks. Full bleed, no border.
 - **MyCo HRMS**. Landscape 4:3 high-end editorial campaign photograph for an enterprise workforce management project's cover. A close-up human hand holding a contemporary graphite smartphone just above a worktable, with a sharply silhouetted employee badge on chartreuse fabric and out-of-focus colleagues crossing a modern office lobby behind. The phone catches a precise diagonal acid-lime reflection across a rich black screen; generic blank glass, no software UI. Visual story is clocking in for a shift, human and grounded. Mostly silver-gray and deep charcoal with restrained bright yellow-green accents, smooth daylight from one side, finely detailed textures, strong shape separation and crisp photographic realism. Place main subject near the horizontal center and upper half, leave lower 23% quieter and darker for independent overlay captions. No text, numbers, logos, borders, watermark, visible employer branding, or generated app interface.
 - **Lens MyCo**. Landscape 4:3 premium commercial editorial photograph for an Android face-attendance project cover. Show an unbranded freestanding tablet at a clean industrial workplace entrance, lit from above. The dark glass catches an understated natural reflection of the person facing the kiosk, visible in profile on the left side. Four precise chartreuse optical corner marks subtly suggest capture on the glass, with no other interface. Give the scene a clean diagonal viewpoint, high separation between the dark kiosk and slatted silver architectural backdrop, dramatic natural light, rich charcoal and olive-neutral palette with lime as a single functional accent. The tablet and human interaction should read at thumbnail size, centered slightly above mid-frame. Leave the lowest 23% in darker tones for overlay text. Realistic photographic materials, no logos, text, numbers, captions, watermarks, fake app UI, or graphic borders.
 - **Smart Society**. Landscape 4:3 premium architectural editorial photograph representing an Android platform for residents. Look across a modern Ahmedabad apartment courtyard from a low pedestrian viewpoint with contemporary sandstone and charcoal concrete facades, residents as small candid silhouettes on the path, mature plants, and dusk light in a few windows. A quiet lime-colored wayfinding strip traces the path toward the center and creates depth. The architecture should feel real and lived-in, with strong perspectives and a clearly readable central courtyard in thumbnail crops. Mostly warm gray olive and black with restrained amber window light and bright yellow-green accent. Beautiful ambient contrast without crushed shadows. Keep important content centered and above mid-frame, darker simple foreground below. No lettering, logos, watermarks, visible addresses, captions, or borders.
